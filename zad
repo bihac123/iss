@@ -1,0 +1,23 @@
+p=0:0.1:5;
+
+ t=sin(0.5*p)
+ P=p;
+ T=t;
+ Pseq=con2seq(P); % pretvaranje niza u polje, uzalz
+ Tseq=con2seq(T);
+ net=newelm(minmax(P), [30 10 1], {'tansig','tansig','purelin'},'traingdx');
+ net.trainParam.epochs=1500;
+ net.trainParam.show=50;
+ %8000
+ net.trainParam.goal=0.000000001; % 0.00001
+ tic
+ [net,tr]=train(net,Pseq,Tseq);
+ toc
+ a=sim(net,Pseq);
+ b=cat(2,a{:}); % prikaz polja
+ time=1:length(p);
+ plot(time,t,'b--',time,b,'r--');
+ title('Rezultat treniranje mreže');
+ xlabel('vrijeme');
+ ylabel('izlazne vrijednosti');
+ legend('signal','elmanova mreza');
